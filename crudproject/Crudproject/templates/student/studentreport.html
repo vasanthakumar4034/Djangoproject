@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Report Page</title>
+</head>
+<body>
+    <h1>Students Details</h1>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>FATHERNAME</th>
+            <th>CONTACT</th>
+            <th>LOCATION</th>
+            <th>DELETE ACTION</th>
+            <th>UPDATE ACTION</th>
+        </tr>
+        {% for s in allstudents %}
+
+        <tr>
+            <td>{{s.id}}</td>
+            <td>{{s.name}}</td>
+            <td>{{s.fathername}}</td>
+            <td>{{s.contact}}</td>
+            <td>{{s.location}}</td>
+            <td><a href="/ad/delete/{{s.id}}"><button>Delete</button></a></td>
+            <td><a href="/ad/update/{{s.id}}"><button>Update</button></a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
